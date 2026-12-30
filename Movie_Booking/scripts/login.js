@@ -582,7 +582,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const password = passwordInput.value;
         
         // Start validation
-        if (!transition('START_VALIDATION', { username, password })) {
+        if (!transition('START_VALIDATION', { username })) {
             return;
         }
         
@@ -601,37 +601,46 @@ document.addEventListener('DOMContentLoaded', function () {
             }
             
             // Validation success - move to authentication
-            if (!transition('VALIDATION_SUCCESS', { username, password })) {
+            if (!transition('VALIDATION_SUCCESS', { username })) {
                 return;
             }
             
-            // Simulate network delay
-            await new Promise(resolve => setTimeout(resolve, 1000));
+            // Authenticate via backend API
+            const response = await fetch('/api/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    usernameOrEmail: username,
+                    password: password
+                })
+            });
             
-            // Load users data
-            const response = await fetch('../data/usersData.json');
-            if (!response.ok) {
-                transition('AUTH_ERROR', { error: 'Gagal memuat data pengguna', type: 'network' });
-                return;
+            let data = null;
+            try {
+                data = await response.json();
+            } catch (parseError) {
+                data = null;
             }
             
-            const data = await response.json();
-            const user = data.users.find(u =>
-                (u.username === username || u.email === username) && u.password === password
-            );
-            
-            if (user) {
+            if (response.ok && data && data.success) {
                 // Authentication successful
                 transition('AUTH_SUCCESS', {
-                    username: user.username,
-                    email: user.email,
+                    username: data.username,
+                    email: data.email || '',
                     loginMethod: 'credentials'
                 });
-            } else {
+            } else if (response.status === 401 || response.status === 400) {
                 // Authentication failed
                 transition('AUTH_FAILED', {
-                    error: 'Username/email atau password salah',
+                    error: (data && data.message) || 'Username/email atau password salah',
                     username: username
+                });
+            } else {
+                transition('AUTH_ERROR', {
+                    error: (data && data.message) || 'Gagal menghubungi server autentikasi',
+                    type: 'server_error'
                 });
             }
             

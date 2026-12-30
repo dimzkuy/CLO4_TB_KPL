@@ -270,7 +270,7 @@ document.addEventListener('DOMContentLoaded', function() {
             
             // ✅ SECURE CODING: Handle network errors
             if (error.name === 'TypeError' && error.message.includes('fetch')) {
-                notificationManager.error('Gagal terhubung ke server. Pastikan server berjalan di port 3000.');
+                notificationManager.error('Gagal terhubung ke server. Silakan coba lagi.');
             } else {
                 notificationManager.error('Terjadi kesalahan sistem. Silakan coba lagi dalam beberapa saat.');
             }
@@ -680,8 +680,8 @@ function initializeFallbackRegister() {
                     return;
                 }
             } catch (apiError) {
-                console.log('API not available, showing instruction');
-                showAlert('Server tidak berjalan. Silakan jalankan server Express terlebih dahulu.', 'error');
+                console.log('API not available');
+                showAlert('Gagal terhubung ke server. Silakan coba lagi.', 'error');
                 return;
             }
             
