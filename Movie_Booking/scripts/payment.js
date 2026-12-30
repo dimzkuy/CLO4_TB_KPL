@@ -365,7 +365,7 @@ function showPaymentProcessingNotification(message, paymentMethod) {
         
         // Redirect to success page
         setTimeout(() => {
-            console.log('Attempting redirect to paymentsuccess.html...');
+            console.log('Attempting redirect to /sections/paymentsuccess.html...');
             console.log('Current location:', window.location.href);
             
             try {
@@ -382,20 +382,20 @@ function showPaymentProcessingNotification(message, paymentMethod) {
                 console.log('Payment data saved:', paymentData);
                 
                 // Primary redirect method
-                window.location.href = "paymentsuccess.html";
+                window.location.href = "/sections/paymentsuccess.html";
                 
                 // Fallback redirect methods
                 setTimeout(() => {
                     if (window.location.href.includes('payment.html')) {
                         console.log('Primary redirect failed, trying replace method...');
-                        window.location.replace("paymentsuccess.html");
+                        window.location.replace("/sections/paymentsuccess.html");
                     }
                 }, 1000);
                 
                 setTimeout(() => {
                     if (window.location.href.includes('payment.html')) {
                         console.log('Replace method failed, trying assign method...');
-                        window.location.assign("paymentsuccess.html");
+                        window.location.assign("/sections/paymentsuccess.html");
                     }
                 }, 2000);
                 
@@ -403,7 +403,7 @@ function showPaymentProcessingNotification(message, paymentMethod) {
                     if (window.location.href.includes('payment.html')) {
                         console.error('All redirect methods failed');
                         alert('Pembayaran berhasil! Silakan klik OK untuk melanjutkan ke halaman sukses.');
-                        window.open('paymentsuccess.html', '_self');
+                        window.open('/sections/paymentsuccess.html', '_self');
                     }
                 }, 3000);
                 

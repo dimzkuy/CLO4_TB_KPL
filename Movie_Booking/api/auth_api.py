@@ -12,6 +12,7 @@ except ImportError:  # pragma: no cover - handled cleanly at runtime if driver m
     pg_errors = None
 
 app = Flask(__name__, static_folder='..', static_url_path='')
+app.config['SEND_FILE_MAX_AGE_DEFAULT'] = 0
 CORS(app)
 
 BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
